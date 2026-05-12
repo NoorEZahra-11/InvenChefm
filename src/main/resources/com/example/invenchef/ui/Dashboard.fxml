@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.invenchef.ui.Controller.DashboardController"
+            prefWidth="950"
+            prefHeight="550"
+            stylesheets="@style.css">
+
+    <!-- ================= TOP BAR ================= -->
+
+    <top>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="10"
+              styleClass="top-bar">
+
+            <padding>
+                <Insets top="14"
+                        right="28"
+                        bottom="12"
+                        left="20"/>
+            </padding>
+
+            <Label text="Dashboard"
+                   textFill="WHITE">
+
+                <font>
+                    <Font name="Arial"
+                          size="18"/>
+                </font>
+
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="InvenChef"
+                   textFill="WHITE">
+
+                <font>
+                    <Font name="Arial"
+                          size="18"/>
+                </font>
+
+            </Label>
+
+        </HBox>
+
+    </top>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <left>
+
+        <VBox prefWidth="200"
+              spacing="5"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="15"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="menu-item">
+
+                <Label text="🏡 Dashboard"
+                       textFill="WHITE"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="menu-item">
+
+                <Label text="📦 Inventory"
+                       textFill="WHITE"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="menu-item">
+
+                <Label text="🍽 Recipes"
+                       textFill="WHITE"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="menu-item">
+
+                <Label text="🛒 Shopping"
+                       textFill="WHITE"/>
+
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="menu-item">
+
+                <Label text="📅 Planner"
+                       textFill="WHITE"/>
+
+            </HBox>
+
+        </VBox>
+
+    </left>
+
+    <!-- ================= CENTER AREA ================= -->
+
+    <center>
+
+        <VBox spacing="20"
+              style="-fx-background-color: #F5F5F5;">
+
+            <padding>
+                <Insets top="20"
+                        right="20"
+                        bottom="20"
+                        left="20"/>
+            </padding>
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <HBox spacing="15">
+
+                <!-- TOTAL INGREDIENTS -->
+
+                <VBox styleClass="stat-card"
+                      spacing="5"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="totalIngredientsLabel"
+                           text="0"
+                           style="-fx-font-size: 26px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Total Ingredients"/>
+
+                </VBox>
+
+                <!-- EXPIRING SOON -->
+
+                <VBox styleClass="stat-card"
+                      spacing="5"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="expiringSoonLabel"
+                           text="0"
+                           style="-fx-font-size: 26px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Expiring Soon"/>
+
+                </VBox>
+
+                <!-- EXPIRED ITEMS -->
+
+                <VBox styleClass="stat-card"
+                      spacing="5"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="expiredItemsLabel"
+                           text="0"
+                           style="-fx-font-size: 26px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Expired Items"/>
+
+                </VBox>
+
+                <!-- RECIPES AVAILABLE -->
+
+                <VBox styleClass="stat-card"
+                      spacing="5"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label fx:id="recipesAvailableLabel"
+                           text="0"
+                           style="-fx-font-size: 26px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Recipes Available"/>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- ================= BOTTOM PANELS ================= -->
+
+            <HBox spacing="15"
+                  VBox.vgrow="ALWAYS">
+
+                <!-- ===== EXPIRING SOON PANEL ===== -->
+
+                <VBox styleClass="panel"
+                      spacing="10"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Expiring Soon"
+                           style="-fx-font-size: 15px;
+                                  -fx-font-weight: bold;"/>
+
+                    <!-- Backend will add rows here -->
+                    <VBox fx:id="expiringItemsContainer"
+                          spacing="8"/>
+
+                </VBox>
+
+                <!-- ===== RECIPES PANEL ===== -->
+
+                <VBox styleClass="panel"
+                      spacing="10"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Suggested Recipes"
+                           style="-fx-font-size: 15px;
+                                  -fx-font-weight: bold;"/>
+
+                    <!-- Backend will add recipe cards here -->
+                    <VBox fx:id="recipesContainer"
+                          spacing="10"/>
+
+                </VBox>
+
+                <!-- ===== INVENTORY OVERVIEW PANEL ===== -->
+
+                <VBox styleClass="panel"
+                      spacing="10"
+                      HBox.hgrow="ALWAYS">
+
+                    <Label text="Inventory Overview"
+                           style="-fx-font-size: 15px;
+                                  -fx-font-weight: bold;"/>
+
+                    <HBox spacing="10">
+
+                        <Label text="●"
+                               textFill="#4CAF50"/>
+
+                        <Label text="Perishable"/>
+
+                    </HBox>
+
+                    <HBox spacing="10">
+
+                        <Label text="●"
+                               textFill="#2196F3"/>
+
+                        <Label text="Pantry Staple"/>
+
+                    </HBox>
+
+                    <HBox spacing="10">
+
+                        <Label text="●"
+                               textFill="#F44336"/>
+
+                        <Label text="Expired"/>
+
+                    </HBox>
+
+                    <Label fx:id="inventorySummaryLabel"
+                           text="Total: 0 items across categories"
+                           style="-fx-text-fill: gray;"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>
