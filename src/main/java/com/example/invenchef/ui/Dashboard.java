@@ -1,5 +1,4 @@
 package com.example.invenchef.ui;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,8 +9,10 @@ public class Dashboard extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+        // Load splash screen first
+        // SplashController will auto switch to login after 3 seconds
         FXMLLoader fxmlLoader = new FXMLLoader(
-                Dashboard.class.getResource("dashboard.fxml")
+                Dashboard.class.getResource("/com/example/invenchef/ui/Splash.fxml")
         );
 
         Scene scene = new Scene(fxmlLoader.load());

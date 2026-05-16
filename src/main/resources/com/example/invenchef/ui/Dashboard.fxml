@@ -87,23 +87,7 @@
                 <Label text="🍽 Recipes"
                        textFill="WHITE"/>
 
-            </HBox>
-
-            <HBox alignment="CENTER_LEFT"
-                  styleClass="menu-item">
-
-                <Label text="🛒 Shopping"
-                       textFill="WHITE"/>
-
-            </HBox>
-
-            <HBox alignment="CENTER_LEFT"
-                  styleClass="menu-item">
-
-                <Label text="📅 Planner"
-                       textFill="WHITE"/>
-
-            </HBox>
+           </HBox>
 
         </VBox>
 
